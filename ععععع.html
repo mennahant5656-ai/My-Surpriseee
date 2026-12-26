@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية ليك ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #210d25, #582b4d, #a45b75);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #ffd4e4;
+  font-size: 30px;
+}
+
+p {
+  line-height: 2;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 22px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 18px 0;
+  border: none;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 20px;
+  outline: none;
+  background: #fff5f8;
+  color: #55243e;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 28px;
+  margin: 10px;
+  background: #f6a9c5;
+  color: #421d35;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: #ffd3e3;
+}
+
+.heart {
+  font-size: 85px;
+  cursor: pointer;
+  user-select: none;
+  animation: heartbeat 1.2s infinite;
+  touch-action: none;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.envelope {
+  font-size: 110px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.envelope:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.letter {
+  max-width: 550px;
+  width: 100%;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #fff5f8;
+  color: #51243c;
+  border-radius: 18px;
+  line-height: 2.2;
+  font-size: 17px;
+  text-align: right;
+}
+
+.cake {
+  font-size: 110px;
+  cursor: pointer;
+  animation: heartbeat 1.5s infinite;
+}
+
+.small {
+  font-size: 14px;
+  color: #ffe1eb;
+}
+
+audio {
+  width: 100%;
+  margin: 20px 0;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- شاشة الباسورد -->
+<section class="screen active" id="screen-lock">
+  <div class="card">
+    <div style="font-size:65px">🎁❤️</div>
+    <h1>فيه حاجة مخصوص ليك</h1>
+    <p>اكتب الباسورد عشان تفتح الهدية ❤️</p>
+
+    <input
+      type="password"
+      id="passInput"
+      placeholder="اكتب الباسورد هنا"
+      inputmode="numeric"
+    >
+
+    <button onclick="checkPassword()">افتح هديتك ❤️</button>
+    <p id="errorMessage" class="small"></p>
+  </div>
+</section>
+
+<!-- شاشة القلب -->
+<section class="screen" id="screen-hold">
+  <div class="card">
+    <h1>قبل ما نبدأ...</h1>
+    <p>اضغط على القلب باستمرار لمدة ثانيتين ❤️</p>
+
+    <div class="heart" id="holdArea">❤️</div>
+
+    <p class="small">خليك ضاغط على القلب</p>
+  </div>
+</section>
+
+<!-- شاشة الظرف والرسالة -->
+<section class="screen" id="screen-envelope">
+  <div class="card">
+    <h1>رسالة ليك 💌</h1>
+    <p>فيه كلام جوا الظرف مستنيك...</p>
+
+    <div class="envelope" id="envelopeStage" onclick="openLetter()">💌</div>
+
+    <p class="small">اضغط على الظرف عشان تفتح الرسالة</p>
+
+    <div id="letterContent" style="display:none">
+      <div class="letter">
+        <h2 style="text-align:center">كل سنة وأنت حبيبي ❤️</h2>
+
+        كل سنه وحبيب عمري بالف خير وعافيه يا رب سنينك الجايه تعيشها في هنا وسعاده معايا طبعا يوم ميلادك الجاي نكون مخطوبين وبنجهز ولجوازنا بإذن الله ربنا يباركلي فيك وفي عمرك بجد مش عارفة إزاي بقيت بحبك بالشكل ده، بس كل اللي أعرفه إنك بقيت جزء كبير من يومي وتفكيري، بحب وجودك وكلامك وضحكتك، وحتى أبسط التفاصيل اللي تخصك بتفرق معايا أنا مش محتاجة منك حاجة غير إنك تفضل جنبي، عشان وجودك لوحده بيخليني مبسوطة ومطمنة، وبجد مهما حاولت أوصفلك إنت غالي عندي قد إيه مش هعرف.
+
+        <p style="text-align:center">بحبك ❤️</p>
+      </div>
+
+      <button onclick="showScreen('screen-gallery')">
+        اسمع أغنيتنا ❤️
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- شاشة الأغنية -->
+<section class="screen" id="screen-gallery">
+  <div class="card">
+    <h1>أغنيتنا 🎶</h1>
+    <p>الأغنية دي ليك ❤️</p>
+
+    <audio id="bgAudio" controls loop>
+      <source src="-4551054091813111385.mp3" type="audio/mpeg">
+      المتصفح لا يدعم تشغيل الصوت.
+    </audio>
+
+    <p>يارب تفضل أغنيتنا وذكرياتنا حلوة دايمًا ❤️</p>
+
+    <button onclick="showScreen('screen-cake')">
+      آخر مفاجأة 🎂
+    </button>
+  </div>
+</section>
+
+<!-- شاشة التورتة -->
+<section class="screen" id="screen-cake">
+  <div class="card">
+    <h1>كل سنة وأنت أجمل حاجة ❤️</h1>
+
+    <div class="cake">🎂</div>
+
+    <p>يلا اطفي الشموع واتمنى أمنية حلوة 🕯️</p>
+
+    <button onclick="launchConfetti()">اطفي الشموع 🎉</button>
+
+    <p id="finalMessage" style="display:none">
+      يا رب كل سنينك الجاية تكون فرحة ونجاح وسعادة، ونفضل مع بعض دايمًا ❤️
+    </p>
+  </div>
+</section>
+
+<script>
+
+const password = "4122026";
+
+let holdTimer = null;
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+}
+
+function checkPassword() {
+  const enteredPassword = document.getElementById("passInput").value;
+  const error = document.getElementById("errorMessage");
+
+  if (enteredPassword === password) {
+    error.textContent = "";
+    showScreen("screen-hold");
+  } else {
+    error.textContent = "الباسورد مش صحيح، حاول تاني ❤️";
+  }
+}
+
+document.getElementById("passInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkPassword();
+  }
+});
+
+// الضغط المستمر على القلب
+const holdArea = document.getElementById("holdArea");
+
+holdArea.addEventListener("pointerdown", function(event) {
+  event.preventDefault();
+
+  if (holdTimer) return;
+
+  holdTimer = setTimeout(() => {
+    holdTimer = null;
+    showScreen("screen-envelope");
+  }, 2000);
+});
+
+function cancelHold() {
+  if (holdTimer) {
+    clearTimeout(holdTimer);
+    holdTimer = null;
+  }
+}
+
+holdArea.addEventListener("pointerup", cancelHold);
+holdArea.addEventListener("pointerleave", cancelHold);
+holdArea.addEventListener("pointercancel", cancelHold);
+
+// فتح الرسالة
+function openLetter() {
+  document.getElementById("envelopeStage").style.display = "none";
+  document.getElementById("letterContent").style.display = "block";
+}
+
+// الكونفيتي
+function launchConfetti() {
+  document.getElementById("finalMessage").style.display = "block";
+
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = [];
+
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      size: Math.random() * 8 + 4,
+      speed: Math.random() * 4 + 2,
+      drift: Math.random() * 3 - 1.5,
+      color: ["#ffd1e2", "#ffffff", "#ff8fb8", "#ffe7a3"][
+        Math.floor(Math.random() * 4)
+      ]
+    });
+  }
+
+  let frames = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(piece => {
+      ctx.fillStyle = piece.color;
+      ctx.fillRect(piece.x, piece.y, piece.size, piece.size);
+
+      piece.y += piece.speed;
+      piece.x += piece.drift;
+
+      if (piece.y > canvas.height) {
+        piece.y = -10;
+      }
+    });
+
+    frames++;
+
+    if (frames < 250) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  animate();
+}
+
+</script>
+
+</body>
+</html>
+
